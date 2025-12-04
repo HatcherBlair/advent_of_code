@@ -10,7 +10,8 @@ enum class DIR : int8_t {
 
 int main() {
   int lockPos = 50;
-  int finalAnswer = 0;
+  int finalAnswerPart1 = 0;
+  int finalAnswerPart2 = 0;
 
   // Read the file -> Disable warning about deprecated fopen, wants to use
   // fopen_s instead
@@ -48,21 +49,45 @@ int main() {
     };
     ++curPos;
 
-    // Move the lock
-    lockPos += count;
+    int newPos = lockPos + count;
 
-    lockPos %= 100;
+    if (newPos % 100 == 0) {
+      // Handles -x00's, 0, and x00's
+      ++finalAnswerPart1;
+      if (newPos == 0) {
+        ++finalAnswerPart2;
+
+      } else if (newPos < 0) {
+        finalAnswerPart2 += (-1 * newPos) / 100;
+        // Cross one extra time
+        if (lockPos != 0) {
+          ++finalAnswerPart2;
+        }
+
+      } else {
+        finalAnswerPart2 += newPos / 100;
+      }
+
+    } else if (newPos < 0) {
+      // Cross NewPos * -1 / 100 times
+      finalAnswerPart2 += (-1 * newPos) / 100;
+      // if we we're not at 0 crossed another time
+      if (lockPos != 0) {
+        ++finalAnswerPart2;
+      }
+    } else if (newPos > 100) {
+      finalAnswerPart2 += newPos / 100;
+    }
+
+    // Update the real position
+    lockPos = newPos % 100;
     if (lockPos < 0) {
       lockPos += 100;
     }
-
-    // Add to answer
-    if (lockPos == 0) {
-      ++finalAnswer;
-    }
   }
 
-  printf("AOC 2025 Day1 Final Answer is: %d\n", finalAnswer);
+  printf("AOC 2025 Day1:Part1 Final Answer is: %d\n", finalAnswerPart1);
+  printf("AOC 2025 Day1:Part2 Final Answer is: %d\n", finalAnswerPart2);
 
   return 0;
 }
