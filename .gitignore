@@ -3,6 +3,7 @@ Build
 
 #AOC Input Files
 */input.txt
+*/test.txt
 
 #CMAKE
 CMakeLists.txt.user
